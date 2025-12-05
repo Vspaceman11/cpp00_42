@@ -6,7 +6,29 @@
 /*   By: vpushkar <vpushkar@student.42heilbronn.de> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 16:22:59 by vpushkar          #+#    #+#             */
-/*   Updated: 2025/12/04 16:22:59 by vpushkar         ###   ########.fr       */
+/*   Updated: 2025/12/05 17:45:45 by vpushkar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#pragma once
+#include <string>
+#include "Contact.hpp"
+
+class PhoneBook
+{
+	public:
+		PhoneBook();
+		PhoneBook(const PhoneBook& other);
+		~PhoneBook();
+
+		PhoneBook& operator=(const PhoneBook& other);
+
+		void	add();
+		void	display() const;
+		void	search(const int& index) const;
+
+	private:
+		int		_index;
+		Contact	_contacts[8];
+};
 
