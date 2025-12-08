@@ -6,7 +6,7 @@
 /*   By: vpushkar <vpushkar@student.42heilbronn.de> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 16:22:57 by vpushkar          #+#    #+#             */
-/*   Updated: 2025/12/05 17:47:37 by vpushkar         ###   ########.fr       */
+/*   Updated: 2025/12/08 16:06:00 by vpushkar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,8 +34,26 @@ PhoneBook& PhoneBook::operator=(const PhoneBook& other)
 	return *this;
 }
 
-void addContact()
+void PhoneBook::add()
 {
-	Contact contact;
-	contact.setFirstName();
+	std::string firstName, lastName, nickname, phoneNumber, darkSecret;
+
+	std::cout << "First name: ";
+	std::getline(std::cin, firstName);
+
+	std::cout << "Last name: ";
+	std::getline(std::cin, lastName);
+
+	std::cout << "Nickname: ";
+	std::getline(std::cin, nickname);
+
+	std::cout << "Phone number: ";
+	std::getline(std::cin, phoneNumber);
+
+	std::cout << "Dark secret: ";
+	std::getline(std::cin, darkSecret);
+	Contact contact(firstName, lastName, nickname, phoneNumber, darkSecret);
+	_contacts[_index] = contact;
+	_index = (_index + 1) % 8;
+	
 }
