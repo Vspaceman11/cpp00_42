@@ -6,7 +6,7 @@
 /*   By: vpushkar <vpushkar@student.42heilbronn.de> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 16:22:57 by vpushkar          #+#    #+#             */
-/*   Updated: 2025/12/08 16:06:00 by vpushkar         ###   ########.fr       */
+/*   Updated: 2025/12/09 15:24:12 by vpushkar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ PhoneBook::PhoneBook(const PhoneBook& other) :
 
 PhoneBook::~PhoneBook(){}
 
-PhoneBook& PhoneBook::operator=(const PhoneBook& other)
+PhoneBook&	PhoneBook::operator=(const PhoneBook& other)
 {
 	if (this != &other)
 	{
@@ -34,7 +34,7 @@ PhoneBook& PhoneBook::operator=(const PhoneBook& other)
 	return *this;
 }
 
-void PhoneBook::add()
+void	PhoneBook::add()
 {
 	std::string firstName, lastName, nickname, phoneNumber, darkSecret;
 
@@ -55,5 +55,28 @@ void PhoneBook::add()
 	Contact contact(firstName, lastName, nickname, phoneNumber, darkSecret);
 	_contacts[_index] = contact;
 	_index = (_index + 1) % 8;
-	
+
 }
+
+void	PhoneBook::display() const
+{
+	for (int i = 0; i < 8; i++)
+	{
+		std::cout << i << " | ";
+		std::cout << _contacts[i].getFirstName() << " | ";
+		std::cout << _contacts[i].getLastName() << " | ";
+		std::cout << _contacts[i].getNickname() << std::endl;
+	}
+
+}
+
+void	PhoneBook::search(const int& index) const
+{
+	std::cout << index << std::endl;
+	std::cout << _contacts[index - 1].getFirstName() << std::endl;
+	std::cout << _contacts[index - 1].getLastName() << std::endl;
+	std::cout << _contacts[index - 1].getNickname() << std::endl;
+	std::cout << _contacts[index - 1].getPhoneNumber() << std::endl;
+	std::cout << _contacts[index - 1].getDarkSecret() << std::endl;
+}
+

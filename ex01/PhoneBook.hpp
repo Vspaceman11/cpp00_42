@@ -6,7 +6,7 @@
 /*   By: vpushkar <vpushkar@student.42heilbronn.de> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 16:22:59 by vpushkar          #+#    #+#             */
-/*   Updated: 2025/12/08 15:48:35 by vpushkar         ###   ########.fr       */
+/*   Updated: 2025/12/09 14:56:41 by vpushkar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,10 @@ class PhoneBook
 		void	add();
 		void	display() const;
 		void	search(const int& index) const;
+
+		int		getIndex(void) const;
+
+		void	setIndex(const int&);
 
 	private:
 		int		_index;
