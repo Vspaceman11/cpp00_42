@@ -6,7 +6,7 @@
 /*   By: vpushkar <vpushkar@student.42heilbronn.de> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 16:22:57 by vpushkar          #+#    #+#             */
-/*   Updated: 2025/12/09 15:24:12 by vpushkar         ###   ########.fr       */
+/*   Updated: 2025/12/09 15:38:37 by vpushkar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,7 @@ void	PhoneBook::display() const
 {
 	for (int i = 0; i < 8; i++)
 	{
-		std::cout << i << " | ";
+		std::cout << i + 1 << " | ";
 		std::cout << _contacts[i].getFirstName() << " | ";
 		std::cout << _contacts[i].getLastName() << " | ";
 		std::cout << _contacts[i].getNickname() << std::endl;
