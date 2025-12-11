@@ -6,7 +6,7 @@
 /*   By: vpushkar <vpushkar@student.42heilbronn.de> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 16:22:57 by vpushkar          #+#    #+#             */
-/*   Updated: 2025/12/09 15:38:37 by vpushkar         ###   ########.fr       */
+/*   Updated: 2025/12/11 15:59:12 by vpushkar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,44 +34,58 @@ PhoneBook&	PhoneBook::operator=(const PhoneBook& other)
 	return *this;
 }
 
+static std::string	readUserInput(const std::string& message)
+{
+	std::string input;
+	while (true)
+	{
+		std::cout << message;
+		std::getline(std::cin, input);
+		if (input.empty())
+			std::cout  << "Field cannot be empty. Please try again.\n";
+		else
+			return input;
+	}
+}
+
 void	PhoneBook::add()
 {
-	std::string firstName, lastName, nickname, phoneNumber, darkSecret;
+	std::string firstName = readUserInput("First name: ");
+	std::string lastName = readUserInput("Last name: ");
+	std::string nickname = readUserInput("Nickname: ");
+	std::string phoneNumber = readUserInput("Phone number: ");
+	std::string darkSecret = readUserInput("Dark secret: ");
 
-	std::cout << "First name: ";
-	std::getline(std::cin, firstName);
-
-	std::cout << "Last name: ";
-	std::getline(std::cin, lastName);
-
-	std::cout << "Nickname: ";
-	std::getline(std::cin, nickname);
-
-	std::cout << "Phone number: ";
-	std::getline(std::cin, phoneNumber);
-
-	std::cout << "Dark secret: ";
-	std::getline(std::cin, darkSecret);
 	Contact contact(firstName, lastName, nickname, phoneNumber, darkSecret);
 	_contacts[_index] = contact;
 	_index = (_index + 1) % 8;
+}
 
+static std::string	formatField(const std::string& str)
+{
+	if (str.length() > 10)
+		return str.substr(0, 9) + ".";
+	return std::string(10 - str.length(), ' ') + str;
 }
 
 void	PhoneBook::display() const
 {
 	for (int i = 0; i < 8; i++)
 	{
-		std::cout << i + 1 << " | ";
-		std::cout << _contacts[i].getFirstName() << " | ";
-		std::cout << _contacts[i].getLastName() << " | ";
-		std::cout << _contacts[i].getNickname() << std::endl;
+		std::cout << i + 1 << "| ";
+		std::cout << formatField(_contacts[i].getFirstName()) << "| ";
+		std::cout << formatField(_contacts[i].getLastName()) << "| ";
+		std::cout << formatField(_contacts[i].getNickname()) << std::endl;
 	}
-
 }
 
 void	PhoneBook::search(const int& index) const
 {
+	if (index < 1 || index > 8)
+	{
+		std::cout << "Index out of 1-8 range.\n";
+		return;
+	}
 	std::cout << index << std::endl;
 	std::cout << _contacts[index - 1].getFirstName() << std::endl;
 	std::cout << _contacts[index - 1].getLastName() << std::endl;
