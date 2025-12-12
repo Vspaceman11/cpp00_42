@@ -6,7 +6,7 @@
 /*   By: vpushkar <vpushkar@student.42heilbronn.de> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 16:22:59 by vpushkar          #+#    #+#             */
-/*   Updated: 2025/12/11 18:11:22 by vpushkar         ###   ########.fr       */
+/*   Updated: 2025/12/12 16:03:53 by vpushkar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,7 @@ class PhoneBook
 		void	display() const;
 		void	search(const int& index) const;
 		bool	isDigits(const std::string& str);
+		std::string	readUserInput(const std::string& message, bool digitsOnly);
 
 		int		getIndex(void) const;
 

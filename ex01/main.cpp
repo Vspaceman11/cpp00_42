@@ -6,7 +6,7 @@
 /*   By: vpushkar <vpushkar@student.42heilbronn.de> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/09 14:19:05 by vpushkar          #+#    #+#             */
-/*   Updated: 2025/12/11 18:36:20 by vpushkar         ###   ########.fr       */
+/*   Updated: 2025/12/12 15:39:50 by vpushkar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,16 +20,26 @@ int	main(void)
 	while (true)
 	{
 		std::cout << "Write: ADD, SEARCH, EXIT: ";
-		std::getline(std::cin, command);
+		if (!std::getline(std::cin, command))
+		{
+			std::cout << "\nEOF detected. Exiting program.\n";
+			break;
+		}
 		if (command == "ADD")
 			PhoneBook.add();
-		if (command == "SEARCH")
+		else if (command == "SEARCH")
 		{
 			PhoneBook.display();
 			while (true)
 			{
 			std::cout << "Write index of contact from 1-8: ";
-			std::getline(std::cin, command);
+
+			if (!std::getline(std::cin, command))
+			{
+				std::cout << "\nEOF detected. Returning to menu.\n";
+				std::cin.clear();
+				break;
+			}
 			if (!PhoneBook.isDigits(command))
 			{
 				std::cout << "Index must be 1-8.\n";
@@ -40,7 +50,7 @@ int	main(void)
 			}
 			continue;
 		}
-		if (command == "EXIT")
+		else if (command == "EXIT")
 			return 0;
 	}
 	return 0;

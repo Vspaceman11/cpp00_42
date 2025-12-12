@@ -6,7 +6,7 @@
 /*   By: vpushkar <vpushkar@student.42heilbronn.de> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 16:22:57 by vpushkar          #+#    #+#             */
-/*   Updated: 2025/12/11 18:33:29 by vpushkar         ###   ########.fr       */
+/*   Updated: 2025/12/12 15:42:27 by vpushkar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,30 +46,44 @@ bool PhoneBook::isDigits(const std::string& str)
 	return true;
 }
 
-static std::string	readUserInput(const std::string& message)
+std::string	PhoneBook::readUserInput(const std::string& message, bool digitsOnly)
 {
-	PhoneBook PhoneBook;
 	std::string input;
 	while (true)
 	{
 		std::cout << message;
-		std::getline(std::cin, input);
+
+		if (!std::getline(std::cin, input))
+		{
+			std::cin.clear();
+			return "";
+		}
 		if (input.empty())
+		{
 			std::cout << "Field cannot be empty. Please try again.\n";
-		else if(message == "Phone number: " && !PhoneBook.isDigits(input))
+			continue;
+		}
+		if(digitsOnly && !isDigits(input))
+		{
 			std::cout << "Please input phone number.\n";
-		else
-			return input;
+			continue;
+		}
+		return input;
 	}
 }
 
 void	PhoneBook::add()
 {
-	std::string firstName = readUserInput("First name: ");
-	std::string lastName = readUserInput("Last name: ");
-	std::string nickname = readUserInput("Nickname: ");
-	std::string phoneNumber = readUserInput("Phone number: ");
-	std::string darkSecret = readUserInput("Dark secret: ");
+	std::string firstName = readUserInput("First name: ", false);
+	if (firstName.empty()) return;
+	std::string lastName = readUserInput("Last name: ", false);
+	if (lastName.empty()) return;
+	std::string nickname = readUserInput("Nickname: ", false);
+	if (nickname.empty()) return;
+	std::string phoneNumber = readUserInput("Phone number: ", true);
+	if (phoneNumber.empty()) return;
+	std::string darkSecret = readUserInput("Dark secret: ", false);
+	if (darkSecret.empty()) return;
 
 	Contact contact(firstName, lastName, nickname, phoneNumber, darkSecret);
 	_contacts[_index] = contact;
