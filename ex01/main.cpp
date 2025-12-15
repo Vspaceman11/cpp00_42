@@ -6,7 +6,7 @@
 /*   By: vpushkar <vpushkar@student.42heilbronn.de> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/09 14:19:05 by vpushkar          #+#    #+#             */
-/*   Updated: 2025/12/12 15:39:50 by vpushkar         ###   ########.fr       */
+/*   Updated: 2025/12/15 13:46:41 by vpushkar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ int	main(void)
 			{
 				std::cout << "\nEOF detected. Returning to menu.\n";
 				std::cin.clear();
-				break;
+				return 0;
 			}
 			if (!PhoneBook.isDigits(command))
 			{
