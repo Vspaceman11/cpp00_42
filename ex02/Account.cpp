@@ -6,7 +6,7 @@
 /*   By: vpushkar <vpushkar@student.42heilbronn.de> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/12 16:06:06 by vpushkar          #+#    #+#             */
-/*   Updated: 2025/12/16 14:23:53 by vpushkar         ###   ########.fr       */
+/*   Updated: 2025/12/16 14:29:45 by vpushkar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,6 +62,17 @@ void	Account::displayAccountsInfos(void)
 			<< ";total:" << getTotalAmount()
 			<< ";deposits:" << getNbDeposits()
 			<< ";withdrawals:" << getNbWithdrawals()
+			<< std::endl;
+}
+
+void	Account::displayStatus(void) const
+{
+	Account::_displayTimestamp();
+	std::cout
+			<< "index:" << _accountIndex
+			<< ";amount:" << _amount
+			<< ";deposits:" << _nbDeposits
+			<< ";withdrawals:" << _nbWithdrawals
 			<< std::endl;
 }
 
