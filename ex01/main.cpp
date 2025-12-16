@@ -6,7 +6,7 @@
 /*   By: vpushkar <vpushkar@student.42heilbronn.de> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/09 14:19:05 by vpushkar          #+#    #+#             */
-/*   Updated: 2025/12/15 13:46:41 by vpushkar         ###   ########.fr       */
+/*   Updated: 2025/12/16 15:13:35 by vpushkar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,8 +45,15 @@ int	main(void)
 				std::cout << "Index must be 1-8.\n";
 				continue;
 			}
-			PhoneBook.search(std::stoi(command));
-			break;
+			try
+			{
+				PhoneBook.search(std::stoi(command));
+				break;
+			} catch (...)
+			{
+				std::cout << "Number out of range int." << std::endl;
+				break;
+			}
 			}
 			continue;
 		}
