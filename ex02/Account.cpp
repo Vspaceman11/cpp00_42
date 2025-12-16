@@ -6,7 +6,7 @@
 /*   By: vpushkar <vpushkar@student.42heilbronn.de> +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/12 16:06:06 by vpushkar          #+#    #+#             */
-/*   Updated: 2025/12/16 14:44:20 by vpushkar         ###   ########.fr       */
+/*   Updated: 2025/12/16 15:02:12 by vpushkar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,17 +29,26 @@ Account::Account (int initial_deposit) :
 	Account::_totalAmount += this->_amount;
 	Account::_nbAccounts++;
 	Account::_displayTimestamp();
-	std::cout << "index:"
-		<< this->_accountIndex
+	std::cout
+		<< "index:" << this->_accountIndex
 		<< ";amount:" << this->_amount
 		<< ";created" << std::endl;
 }
 
-Account::~Account(){};
+Account::~Account()
+{
+	Account::_nbAccounts--;
+	Account::_totalAmount -= _amount;
+	Account::_displayTimestamp();
+	std::cout
+			<< "index:" << _accountIndex
+			<< ";amount:" << _amount
+			<< ";closed" << std::endl;
+}
 
 void	Account::_displayTimestamp(void)
 {
-	std::time_t now = std::time(nullptr);
+	std::time_t now = std::time(0);
 	struct tm ltm = *std::localtime(&now);
 
 	std::cout << "["
@@ -95,7 +104,38 @@ void	Account::makeDeposit(int deposit)
 			<< std::endl;
 }
 
+bool	Account::makeWithdrawal(int withdrawal)
+{
+	int p_amount = _amount;
+
+	Account::_displayTimestamp();
+	if ((p_amount - withdrawal) < 0)
+	{
+		std::cout
+			<< "index:" << _accountIndex
+			<< ";p_amount" << p_amount
+			<< ";withdrawal:refused"
+			<< std::endl;
+		return false;
+	}
+	_amount -= withdrawal;
+	_nbWithdrawals++;
+
+	Account::_totalAmount -= withdrawal;
+	Account::_totalNbWithdrawals++;
+	std::cout
+			<< "index:" << _accountIndex
+			<< ";p_amount" << p_amount
+			<< ";withdrawal:" << withdrawal
+			<< ";amount:" << _amount
+			<< ";nb_withdrawals:" << _nbWithdrawals
+			<< std::endl;
+	return true;
+}
+
 int		Account::getNbAccounts( void ) { return _nbAccounts; };
 int		Account::getTotalAmount( void ) { return _totalAmount; };
 int		Account::getNbDeposits( void ) { return _totalNbDeposits; };
 int		Account::getNbWithdrawals( void ) { return _totalNbWithdrawals; };
+
+int		Account::checkAmount( void ) const { return _amount; };
